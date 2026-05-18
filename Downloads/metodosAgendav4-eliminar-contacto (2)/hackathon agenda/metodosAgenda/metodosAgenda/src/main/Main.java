@@ -2,68 +2,93 @@ package main;
 
 import modelo.Contacto;
 import agenda.Agenda;
+import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        // Creamos una agenda para probar el límite fácilmente
+        // Creamos una agenda con capacidad para 5 contactos
         Agenda miAgenda = new Agenda(5);
+        Scanner scanner = new Scanner(System.in);
+        boolean salir = false;
 
-        // Corregido: Ahora pasamos Nombre, Apellido y Teléfono por separado para el nuevo constructor
-        Contacto c1 = new Contacto("Israel", "Espinosa", "5566523658");
-        Contacto c2 = new Contacto("Javier", "Bahena", "5512345678");
-        Contacto c3 = new Contacto("Ale", "Mendoza", "5512345895");
-        Contacto c4 = new Contacto("Diego", "Quiñonez", "5512345674");
-        Contacto c5 = new Contacto("Carlos", "Enriqve", "5512345671");
+        System.out.println("/========================================/");
+        System.out.println("   BIENVENIDO Agenda GENERATION     ");
+        System.out.println("          SISTEMA DE AGENDA            ");
+        System.out.println("/========================================/");
 
-        // Mismo nombre y apellido que c1 y c2, pero diferente teléfono para probar restricciones de duplicados
-        Contacto c6 = new Contacto("israel", "espinosa", "5599999999");
-        Contacto c7 = new Contacto("javier", "bahena", "5500000000");
+        while (!salir) {
+            System.out.println("\n--- MENÚ DE OPCIONES ---");
+            System.out.println("1. Añadir contacto");
+            System.out.println("2. Buscar contacto");
+            System.out.println("3. Eliminar contacto");
+            System.out.println("4. Listar todos los contactos");
+            System.out.println("5. Ver estado de la agenda (Espacios)");
+            System.out.println("6. Salir");
+            System.out.print("Selecciona una opción: ");
 
-        System.out.println("=== Pruebas de la Agenda ===");
+            int opcion = scanner.nextInt();
+            scanner.nextLine(); // Limpiar el buffer del scanner
 
-        // Añadimos los primeros contactos normales
-        miAgenda.añadirContacto(c1);
-        miAgenda.añadirContacto(c2);
-        miAgenda.añadirContacto(c3);
-        miAgenda.añadirContacto(c4);
-        miAgenda.añadirContacto(c5);
+            switch (opcion) {
+                case 1:
+                    System.out.println("\n[AÑADIR NUEVO CONTACTO]");
+                    System.out.print("Introduce el Nombre: ");
+                    String nombre = scanner.nextLine().trim();
+                    System.out.print("Introduce el Apellido: ");
+                    String apellido = scanner.nextLine().trim();
+                    System.out.print("Introduce el Teléfono: ");
+                    String telefono = scanner.nextLine().trim();
 
-        System.out.println("\n=== Prueba de Duplicados e Inserción con Agenda Llena ===");
-        // Intentamos meter un duplicado (Validación de Nombre y Apellido ignorando mayúsculas)
-        miAgenda.añadirContacto(c6);
+                    if (nombre.isEmpty() || apellido.isEmpty() || telefono.isEmpty()) {
+                        System.out.println("Error: No puedes dejar campos vacíos.");
+                    } else {
+                        Contacto nuevoContacto = new Contacto(nombre, apellido, telefono);
+                        miAgenda.añadirContacto(nuevoContacto);
+                    }
+                    break;
 
-        // Intentamos meter otro contacto cuando el arreglo ya llegó a su límite
-        miAgenda.añadirContacto(c7);
+                case 2:
+                    System.out.println("\n[BUSCAR CONTACTO]");
+                    System.out.print("Introduce el Nombre a buscar: ");
+                    String nomBuscar = scanner.nextLine().trim();
+                    System.out.print("Introduce el Apellido a buscar: ");
+                    String apeBuscar = scanner.nextLine().trim();
 
-        System.out.println("\n=== Prueba de la Funcionalidad: Listar Contactos ===");
-        // Mostramos el catálogo ordenado alfabéticamente
-        miAgenda.listarContactos();
+                    miAgenda.buscarContacto(nomBuscar, apeBuscar);
+                    break;
 
-        System.out.println("\n=== Prueba de la Funcionalidad: Buscar Contacto ===");
-        // Buscamos un contacto existente
-        miAgenda.buscarContacto("Ale", "Mendoza");
+                case 3:
+                    System.out.println("\n[ELIMINAR CONTACTO]");
+                    System.out.print("Introduce el Nombre del contacto a eliminar: ");
+                    String nomEliminar = scanner.nextLine().trim();
+                    System.out.print("Introduce el Apellido del contacto a eliminar: ");
+                    String apeEliminar = scanner.nextLine().trim();
 
-        // Buscamos un contacto que no existe
-        miAgenda.buscarContacto("Pedro", "Páramo");
+                    miAgenda.eliminarContacto(nomEliminar, apeEliminar);
+                    break;
 
-        System.out.println("\n=== Prueba de la Funcionalidad: Eliminar Contacto ===");
-        // Eliminar un contacto existente (debe liberar espacio)
-        miAgenda.eliminarContacto("Ale", "Mendoza");
+                case 4:
+                    System.out.println("\n[CATÁLOGO DE CONTACTOS]");
+                    miAgenda.listarContactos();
+                    break;
 
-        // Verificar que se liberó espacio (ahora debería haber cupo)
-        miAgenda.listarContactos();
+                case 5:
+                    System.out.println("\n[ESTADO DE LA AGENDA]");
+                    miAgenda.agendaLlena();
+                    miAgenda.espaciosLibres();
+                    break;
 
-        // Eliminar un contacto que no existe
-        miAgenda.eliminarContacto("Pedro", "Páramo");
+                case 6:
+                    salir = true;
+                    System.out.println("\nCerrando el sistema de la agenda. Hasta luego mi amor");
+                    break;
 
-        // Ahora sí debería poder añadirse un contacto (antes la agenda estaba llena)
-        Contacto c8 = new Contacto("Ana", "López", "5522223333");
-        miAgenda.añadirContacto(c8);
-        miAgenda.listarContactos();
+                default:
+                    System.out.println("1" + "Opción inválida; Por favor, selecciona una opción del 1 al 6.");
+                    break;
+            }
+        }
 
-        // llamamos al método, que ya imprime el mensaje
-        System.out.println("\n=== Estado de la Agenda ===");
-        miAgenda.agendaLlena();
-        miAgenda.espaciosLibres();
+        scanner.close(); // Cerramos el recurso de manera segura
     }
 }

@@ -74,7 +74,7 @@ public class Agenda {
     // ==========================================
     public void buscarContacto(String nombre, String apellido) {
         if (nombre == null || apellido == null || nombre.trim().isEmpty() || apellido.trim().isEmpty()) {
-            System.out.println("❌ Error: El nombre y el apellido para la búsqueda no pueden estar vacíos.");
+            System.out.println("Error: El nombre y el apellido para la búsqueda no pueden estar vacíos.");
             return;
         }
 
@@ -87,9 +87,9 @@ public class Agenda {
 
         if (indice != -1) {
             Contacto encontrado = this.listaContactos[indice];
-            System.out.println("🔍 Contacto encontrado. Teléfono: " + encontrado.getTelefono());
+            System.out.println("Contacto encontrado. Teléfono: " + encontrado.getTelefono());
         } else {
-            System.out.println("❌ El contacto no se ha encontrado en la agenda.");
+            System.out.println("El contacto no se ha encontrado en la agenda.");
         }
     }
     // ==========================================
